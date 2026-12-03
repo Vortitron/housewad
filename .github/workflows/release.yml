@@ -48,10 +48,18 @@ jobs:
           git push origin HEAD:main "v$v"
           # Notes: docs/release-notes/<version>.md when there is one.
           notes="docs/release-notes/$v.md"
+          # Home Assistant 2026.12's Marketplace installs a dashboard card from
+          # a ZIP named after hacs.json's filename: everything in dist/ at its
+          # root, which the card finds beside itself (new URL('./',
+          # import.meta.url)). Only the ZIP is attached: a housewad-card.js
+          # asset on its own would have older HACS fetch that one file and
+          # not the engine or the game data, which it takes from dist/ at the
+          # tag.
+          (cd dist && zip -q -X ../housewad-card.zip ./*)
           if [ -f "$notes" ]; then
-            gh release create "v$v" --title "house.wad $v" --notes-file "$notes" --verify-tag
+            gh release create "v$v" --title "house.wad $v" --notes-file "$notes" --verify-tag housewad-card.zip
           else
-            gh release create "v$v" --title "house.wad $v" --generate-notes --verify-tag
+            gh release create "v$v" --title "house.wad $v" --generate-notes --verify-tag housewad-card.zip
           fi
         env:
           GH_TOKEN: ${{ github.token }}

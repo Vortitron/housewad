@@ -99,17 +99,23 @@ If you run [HouseFly](https://github.com/Vortitron/HouseFly) (a simulated fruit-
 
 Turn this off with `flies: false`.
 
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
 **Home Assistant 2026.11 and later:** open Settings → Marketplace, search for **house.wad** and install it.
 
 **Earlier versions, with HACS:** open HACS, search for **house.wad** and download it.
 
-Either way the card's resource is registered for you. Then add the card to a dashboard; a view of its own set to *Panel* gives it the whole screen.
+Either way the card's resource is registered for you.
 
 **From the repository, if the search doesn't find it** (an older catalogue, say): add `https://github.com/Vortitron/housewad` as a custom repository of type *Dashboard* in the Marketplace or HACS, then install house.wad from there. On the Marketplace, custom repositories need GitHub connected, and only get update checks while it is.
 
 **By hand:** copy everything in a release's `dist/` folder to `config/www/housewad/`, add `/local/housewad/housewad-card.js` as a JavaScript module resource (Settings → Dashboards → ⋮ → Resources), and add the card.
+<!-- ha-marketplace:exclude-end -->
+
+## Add the card
+
+Add it to a dashboard; a view of its own set to *Panel* gives it the whole screen.
 
 ```yaml
 type: custom:housewad-card
@@ -258,6 +264,7 @@ The card's settings can download the plan as a Sweet Home 3D file (`.sh3d`) and 
 
 Levels stack at their floor heights. What Sweet Home 3D has no place for (areas, stairs, phone-listening tablets) travels inside the file, so a plan that goes out and comes back is the same plan. Sweet Home 3D 5.3 or newer is needed. The same conversion works on the command line: `node tools/sh3d.mjs export plan.json house.sh3d` and `node tools/sh3d.mjs import house.sh3d plan.json`.
 
+<!-- ha-marketplace:exclude-start -->
 ## Building from source
 
 Needs [Emscripten](https://emscripten.org/) and Node 20+.
@@ -268,6 +275,7 @@ npm ci
 npm run build      # engine, node builder, trimmed game data, card -> dist/
 npm test
 ```
+<!-- ha-marketplace:exclude-end -->
 
 ## Credits and licences
 
